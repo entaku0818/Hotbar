@@ -17,6 +17,7 @@ struct SettingsView: View {
                 Text("Shortcut").tag(1)
                 Text("Appearance").tag(2)
                 Text("Filters").tag(3)
+                Text("AI").tag(4)
             }
             .accessibilityIdentifier("hotbar.settings.section")
             .pickerStyle(.segmented)
@@ -27,6 +28,7 @@ struct SettingsView: View {
                 case 1: ShortcutSettingsTab()
                 case 2: AppearanceSettingsTab()
                 case 3: FiltersSettingsTab()
+                case 4: AILaunchSettingsView()
                 default: GeneralSettingsTab()
                 }
             }

@@ -27,6 +27,7 @@ struct OverlayView: View {
                 .font(.headline)
                 .foregroundStyle(.secondary)
             Spacer()
+            AIQuickLaunchButton()
             Text(closeHint)
                 .font(.caption)
                 .foregroundStyle(.tertiary)

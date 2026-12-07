@@ -75,3 +75,9 @@ xcodebuild test -project Hotbar.xcodeproj -scheme Hotbar -configuration Debug CO
 - ウィンドウ選択はアプリ名とタイトルを持つ標準Buttonです。識別子 `hotbar.window.<pid>.<windowID>` は現在のウィンドウの寿命内で有効。スロットは `hotbar.slot.1`〜`9`、空きスロットは無効です。
 - 既存の矢印キー・Return・Escape・⌘1〜9の操作は維持します。タイトル取得やウィンドウ切替は既存のmacOS権限に従います。
 - 専用AI API/MCP連携はありません。新しいAIサービス・データ送信は追加せず、ローカルの標準AX操作を利用します。
+
+## AIの起動先
+
+設定の「AI」で、インストール済みChatGPT/Claude、別途選択した.app、またはHTTPSのWeb起動先から1つを選べます。初期状態は未選択です。選択後は設定画面、メニューバー、ウィンドウ一覧の上部に「AIを開く: 起動先」が表示されます。既存のウィンドウスロットは変更しません。
+
+起動先のアプリ/ページを開くだけです。APIキー・追加API課金・クリップボード取得・プロンプト送信はありません。Web URLは認証情報・クエリ・フラグメントを含まないHTTPSのみ保存できます。「AI起動先を解除」で起動先だけを消せます。アプリを移動/削除した場合は設定で選び直してください。AX識別子は `hotbar.ai.open`、`hotbar.ai.app-picker`、`hotbar.ai.choose-app`、`hotbar.ai.website`、`hotbar.ai.save-website`、`hotbar.ai.clear` です。

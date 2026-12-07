@@ -111,3 +111,18 @@
 "Settings section" = "Settings section";
 
 "Selected" = "Selected";
+
+"AI" = "AI";
+"AI app" = "AI app";
+"Not selected" = "Not selected";
+"Choose another app…" = "Choose another app…";
+"Choose one AI app or website to open from Hotbar. Nothing is sent automatically." = "Choose one AI app or website to open from Hotbar. Nothing is sent automatically.";
+"Or a website" = "Or a website";
+"Use this website" = "Use this website";
+"Enter an HTTPS URL without credentials, query, or fragment." = "Enter an HTTPS URL without credentials, query, or fragment.";
+"Selected destination" = "Selected destination";
+"Clear AI destination" = "Clear AI destination";
+"Choose an installed application." = "Choose an installed application.";
+"Open AI: %@" = "Open AI: %@";
+"Could not open AI destination" = "Could not open AI destination";
+"Check the AI destination in Hotbar Settings." = "Check the AI destination in Hotbar Settings.";

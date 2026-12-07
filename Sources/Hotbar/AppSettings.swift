@@ -54,6 +54,17 @@ final class AppSettings: ObservableObject {
         }
     }
 
+    @Published var aiLaunchTarget: AILaunchTarget? {
+        didSet {
+            if let target = aiLaunchTarget, let data = try? JSONEncoder().encode(target) {
+                defaults.set(data, forKey: "aiLaunchTarget")
+            } else {
+                defaults.removeObject(forKey: "aiLaunchTarget")
+            }
+            NotificationCenter.default.post(name: .aiLaunchTargetChanged, object: nil)
+        }
+    }
+
     private let defaults: UserDefaults
 
     private enum Keys {
@@ -69,6 +80,9 @@ final class AppSettings: ObservableObject {
 
     init(defaults: UserDefaults) {
         self.defaults = defaults
+        aiLaunchTarget = defaults.data(forKey: "aiLaunchTarget").flatMap {
+            try? JSONDecoder().decode(AILaunchTarget.self, from: $0)
+        }
         language = AppLanguage(rawValue: defaults.string(forKey: "appLanguage") ?? "") ?? .system
         favoriteApps = Set(defaults.stringArray(forKey: "favoriteApps") ?? [])
         windowOrder = WindowOrder(rawValue: defaults.string(forKey: "windowOrder") ?? "") ?? .recent

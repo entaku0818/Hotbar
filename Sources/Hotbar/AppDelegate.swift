@@ -20,6 +20,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         setupStatusItem()
         NotificationCenter.default.addObserver(self, selector: #selector(languageChanged),
                                                name: .hotbarLanguageChanged, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(aiDestinationChanged),
+                                               name: .aiLaunchTargetChanged, object: nil)
         setupOverlay()
         setupHotKeys()
         requestAccessibilityIfNeeded()
@@ -91,6 +93,12 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         let showItem = NSMenuItem(title: L10n.text("Show Switcher"), action: #selector(showSwitcher), keyEquivalent: "")
         showItem.target = self
         menu.addItem(showItem)
+        if let target = AppSettings.shared.aiLaunchTarget {
+            let aiItem = NSMenuItem(title: L10n.format("Open AI: %@", target.displayName),
+                                    action: #selector(openAI), keyEquivalent: "")
+            aiItem.target = self
+            menu.addItem(aiItem)
+        }
 
         menu.addItem(.separator())
 
@@ -118,6 +126,12 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(quitItem)
 
         statusItem?.menu = menu
+    }
+
+    @objc private func aiDestinationChanged() { setupStatusItem() }
+
+    @objc private func openAI() {
+        if let target = AppSettings.shared.aiLaunchTarget { AILauncher.open(target) }
     }
 
     @objc private func languageChanged() {

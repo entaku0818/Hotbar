@@ -111,3 +111,18 @@
 "Settings section" = "設定の項目";
 
 "Selected" = "選択中";
+
+"AI" = "AI";
+"AI app" = "AIアプリ";
+"Not selected" = "未選択";
+"Choose another app…" = "別のアプリを選ぶ…";
+"Choose one AI app or website to open from Hotbar. Nothing is sent automatically." = "Hotbarから開くAIアプリまたはWebサイトを1つ選びます。内容は自動送信しません。";
+"Or a website" = "またはWebサイト";
+"Use this website" = "このWebサイトを使う";
+"Enter an HTTPS URL without credentials, query, or fragment." = "認証情報・クエリ・フラグメントのないHTTPS URLを入力してください。";
+"Selected destination" = "選択中の起動先";
+"Clear AI destination" = "AI起動先を解除";
+"Choose an installed application." = "インストール済みのアプリを選んでください。";
+"Open AI: %@" = "AIを開く: %@";
+"Could not open AI destination" = "AI起動先を開けませんでした";
+"Check the AI destination in Hotbar Settings." = "Hotbarの設定でAI起動先を確認してください。";
