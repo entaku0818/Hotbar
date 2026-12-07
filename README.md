@@ -85,3 +85,7 @@ xcodebuild test -project Hotbar.xcodeproj -scheme Hotbar -configuration Debug CO
 ## 所有者の個人用ローカルビルド
 
 所有者のMac用に限り、ビルド時に `SWIFT_ACTIVE_COMPILATION_CONDITIONS=HOTBAR_PERSONAL_BUILD` を明示すると期限によるゲートを無効にします。実行時の設定では有効にできません。通常のDebug/Release構成や配布スクリプトにはこのフラグを追加していません。個人用ではPolarへの起動時再検証を行わず、保存済みのキー・体験開始日・検証日時を変更しません。ライセンス画面は個人用表示になります。通常ビルドに戻すと元のライセンス判定へ戻ります。
+
+## iPhone版の試作
+
+iOS 17以降向けのアプリ/AIランチャーとホーム画面ウィジェットは [iOS/README.md](iOS/README.md) を参照してください。`iOS/Hotbar-iOS.xcodeproj` はMac版と独立しています。
