@@ -8,6 +8,21 @@ struct LicenseGateView: View {
     @State private var isActivating = false
 
     var body: some View {
+        if LicenseManager.isPersonalBuild {
+            VStack(spacing: 16) {
+                Label("Personal build", systemImage: "checkmark.circle")
+                    .font(.title2)
+                Text("Unlimited local use. License and trial data are unchanged.")
+                    .multilineTextAlignment(.center)
+            }
+            .padding(32)
+            .frame(width: 420)
+        } else {
+            commercialContent
+        }
+    }
+
+    private var commercialContent: some View {
         VStack(spacing: 16) {
             Image(systemName: "lock.shield")
                 .font(.system(size: 48, weight: .light))

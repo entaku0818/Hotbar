@@ -21,6 +21,27 @@ final class LicenseManagerTests: XCTestCase {
         super.tearDown()
     }
 
+    @MainActor
+    func testPersonalBuildNeverGatesOrChangesStoredLicense() async throws {
+        guard LicenseManager.isPersonalBuild else { throw XCTSkip("Personal build compiler flag only") }
+        defaults.set(Self.epoch, forKey: "licenseTrialStartDate")
+        defaults.set("existing-key", forKey: "licenseKey")
+        defaults.set("existing-instance", forKey: "licenseInstanceID")
+        defaults.set(Self.epoch, forKey: "licenseLastValidatedAt")
+        let before = defaults.dictionaryRepresentation() as NSDictionary
+        let client = MockLicenseClient()
+        client.validationResult = .success(LicenseValidationResponse(valid: false, error: nil))
+        let farFuture = Self.epoch.addingTimeInterval(100 * 365 * 86400)
+        let manager = LicenseManager(defaults: defaults, client: client, now: { farFuture })
+        XCTAssertEqual(manager.status, .licenseValidationExpired)
+        XCTAssertFalse(manager.isGated)
+        await manager.revalidate()
+        XCTAssertEqual(client.validateCallCount, 0)
+        XCTAssertEqual(defaults.dictionaryRepresentation() as NSDictionary, before)
+        let reopened = LicenseManager(defaults: defaults, client: client, now: { farFuture })
+        XCTAssertFalse(reopened.isGated)
+    }
+
     // MARK: - Trial countdown
 
     func testFreshInstallStartsFourteenDayTrial() {

@@ -126,3 +126,6 @@
 "Open AI: %@" = "AIを開く: %@";
 "Could not open AI destination" = "AI起動先を開けませんでした";
 "Check the AI destination in Hotbar Settings." = "Hotbarの設定でAI起動先を確認してください。";
+
+"Personal build" = "個人用ビルド";
+"Unlimited local use. License and trial data are unchanged." = "このMacの個人利用では期限なく使用できます。保存済みのライセンスと体験期間の情報は変更しません。";

@@ -55,6 +55,10 @@ struct GeneralSettingsTab: View {
                 }
             }
             Section {
+                if LicenseManager.isPersonalBuild {
+                    Label("Personal build", systemImage: "checkmark.circle")
+                        .accessibilityIdentifier("hotbar.personal-build")
+                }
                 Toggle("Launch Hotbar at login", isOn: $launchAtLogin)
                     .accessibilityIdentifier("hotbar.settings.launch-at-login")
                     .onChange(of: launchAtLogin) { enabled in

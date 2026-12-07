@@ -33,6 +33,16 @@ extension Notification.Name {
 final class LicenseManager: ObservableObject {
     static let shared = LicenseManager()
 
+    /// Enabled only by an explicit compiler flag for the owner's local build.
+    /// No preference or production build configuration can enable this at runtime.
+    static var isPersonalBuild: Bool {
+        #if HOTBAR_PERSONAL_BUILD
+        return true
+        #else
+        return false
+        #endif
+    }
+
     static let trialDuration: TimeInterval = 14 * 24 * 60 * 60
 
     /// How long a successful validation keeps the app unlocked without any
@@ -62,7 +72,7 @@ final class LicenseManager: ObservableObject {
         self.client = client
         self.now = now
 
-        if defaults.object(forKey: Keys.trialStartDate) == nil {
+        if !Self.isPersonalBuild, defaults.object(forKey: Keys.trialStartDate) == nil {
             defaults.set(now(), forKey: Keys.trialStartDate)
         }
         self.status = Self.computeStatus(defaults: defaults, now: now())
@@ -75,7 +85,7 @@ final class LicenseManager: ObservableObject {
 
     /// True when a gated feature should be blocked.
     var isGated: Bool {
-        status == .trialExpired || status == .licenseValidationExpired
+        !Self.isPersonalBuild && (status == .trialExpired || status == .licenseValidationExpired)
     }
 
     func refreshStatus() {
@@ -114,6 +124,8 @@ final class LicenseManager: ObservableObject {
     /// - network failure    → nothing changes; the remaining grace period still applies
     @MainActor
     func revalidate() async {
+        // Personal builds neither contact Polar nor rewrite stored license data.
+        guard !Self.isPersonalBuild else { return }
         guard let key = defaults.string(forKey: Keys.licenseKey), !key.isEmpty,
               let instanceID = defaults.string(forKey: Keys.instanceID), !instanceID.isEmpty else {
             refreshStatus()

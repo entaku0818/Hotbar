@@ -126,3 +126,6 @@
 "Open AI: %@" = "Open AI: %@";
 "Could not open AI destination" = "Could not open AI destination";
 "Check the AI destination in Hotbar Settings." = "Check the AI destination in Hotbar Settings.";
+
+"Personal build" = "Personal build";
+"Unlimited local use. License and trial data are unchanged." = "Unlimited local use. License and trial data are unchanged.";

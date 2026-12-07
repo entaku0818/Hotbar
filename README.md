@@ -81,3 +81,7 @@ xcodebuild test -project Hotbar.xcodeproj -scheme Hotbar -configuration Debug CO
 設定の「AI」で、インストール済みChatGPT/Claude、別途選択した.app、またはHTTPSのWeb起動先から1つを選べます。初期状態は未選択です。選択後は設定画面、メニューバー、ウィンドウ一覧の上部に「AIを開く: 起動先」が表示されます。既存のウィンドウスロットは変更しません。
 
 起動先のアプリ/ページを開くだけです。APIキー・追加API課金・クリップボード取得・プロンプト送信はありません。Web URLは認証情報・クエリ・フラグメントを含まないHTTPSのみ保存できます。「AI起動先を解除」で起動先だけを消せます。アプリを移動/削除した場合は設定で選び直してください。AX識別子は `hotbar.ai.open`、`hotbar.ai.app-picker`、`hotbar.ai.choose-app`、`hotbar.ai.website`、`hotbar.ai.save-website`、`hotbar.ai.clear` です。
+
+## 所有者の個人用ローカルビルド
+
+所有者のMac用に限り、ビルド時に `SWIFT_ACTIVE_COMPILATION_CONDITIONS=HOTBAR_PERSONAL_BUILD` を明示すると期限によるゲートを無効にします。実行時の設定では有効にできません。通常のDebug/Release構成や配布スクリプトにはこのフラグを追加していません。個人用ではPolarへの起動時再検証を行わず、保存済みのキー・体験開始日・検証日時を変更しません。ライセンス画面は個人用表示になります。通常ビルドに戻すと元のライセンス判定へ戻ります。
