@@ -3,16 +3,22 @@ import AppKit
 import ServiceManagement
 
 struct SettingsView: View {
+    var showSwitcher: () -> Void
     @State private var selectedTab = 0
 
     var body: some View {
         VStack(spacing: 0) {
+            Button("Show Switcher", action: showSwitcher)
+            .keyboardShortcut("s", modifiers: [.command, .shift])
+            .accessibilityIdentifier("hotbar.show-switcher")
+            .padding(.top)
             Picker("Settings section", selection: $selectedTab) {
                 Text("General").tag(0)
                 Text("Shortcut").tag(1)
                 Text("Appearance").tag(2)
                 Text("Filters").tag(3)
             }
+            .accessibilityIdentifier("hotbar.settings.section")
             .pickerStyle(.segmented)
             .labelsHidden()
             .padding()
@@ -48,6 +54,7 @@ struct GeneralSettingsTab: View {
             }
             Section {
                 Toggle("Launch Hotbar at login", isOn: $launchAtLogin)
+                    .accessibilityIdentifier("hotbar.settings.launch-at-login")
                     .onChange(of: launchAtLogin) { enabled in
                         do {
                             if enabled {

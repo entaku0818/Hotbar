@@ -65,3 +65,13 @@ xcodebuild test -project Hotbar.xcodeproj -scheme Hotbar -configuration Debug CO
 ## サポート
 
 不具合や要望は [GitHub Issues](https://github.com/entaku0818/Hotbar/issues) で受け付けています。
+
+## AI・アクセシビリティからの操作
+
+- 起動済みHotbarをFinderまたは `open /Applications/Hotbar.app` で再度開くと設定ウィンドウを表示します。ログイン起動では従来どおり常駐します。
+- 初回プロセス起動時は既存の `open /Applications/Hotbar.app --args --show-settings` / `--show-switcher` も利用できます。起動済みプロセスへ引数は再配送されません。
+- 設定の「Show Switcher」ボタンまたは設定画面での⌘⇧Sから一覧を表示できます（表示済みでも閉じません）。
+- AX識別子: `hotbar.settings`、`hotbar.switcher`、`hotbar.status`、`hotbar.show-switcher`、`hotbar.settings.section`、`hotbar.settings.launch-at-login`。
+- ウィンドウ選択はアプリ名とタイトルを持つ標準Buttonです。識別子 `hotbar.window.<pid>.<windowID>` は現在のウィンドウの寿命内で有効。スロットは `hotbar.slot.1`〜`9`、空きスロットは無効です。
+- 既存の矢印キー・Return・Escape・⌘1〜9の操作は維持します。タイトル取得やウィンドウ切替は既存のmacOS権限に従います。
+- 専用AI API/MCP連携はありません。新しいAIサービス・データ送信は追加せず、ローカルの標準AX操作を利用します。

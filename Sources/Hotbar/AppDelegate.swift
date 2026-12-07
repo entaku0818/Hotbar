@@ -46,6 +46,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
+    // Finder/open sends a reopen event to an already running menu-bar app.
+    // Always expose a normal window, even when the switcher is hidden.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        openSettings()
+        return false
+    }
+
     private func requestAccessibilityIfNeeded() {
         // Prompt the system dialog if permission is not yet granted.
         // Using AXIsProcessTrustedWithOptions so macOS re-validates the
@@ -74,6 +81,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         }
         if let button = statusItem?.button {
+            button.setAccessibilityIdentifier("hotbar.status")
+            button.setAccessibilityLabel("Hotbar")
             button.image = NSImage(systemSymbolName: "square.grid.3x3.fill", accessibilityDescription: "Hotbar")
         }
 
@@ -136,8 +145,12 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 backing: .buffered,
                 defer: false
             )
+            window.identifier = NSUserInterfaceItemIdentifier("hotbar.settings")
+            window.setAccessibilityIdentifier("hotbar.settings")
             window.title = L10n.text("Hotbar Settings")
-            window.contentView = NSHostingView(rootView: LocalizedContent { SettingsView() })
+            window.contentView = NSHostingView(rootView: LocalizedContent {
+                SettingsView { [weak self] in self?.overlayWindowController?.show() }
+            })
             window.center()
             window.isReleasedWhenClosed = false
             settingsWindowController = NSWindowController(window: window)

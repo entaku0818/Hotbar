@@ -21,6 +21,9 @@ final class OverlayWindowController: NSObject {
             backing: .buffered,
             defer: false
         )
+        panel.title = L10n.text("Show Switcher")
+        panel.identifier = NSUserInterfaceItemIdentifier("hotbar.switcher")
+        panel.setAccessibilityIdentifier("hotbar.switcher")
         panel.level = .popUpMenu
         panel.isOpaque = false
         panel.backgroundColor = .clear

@@ -136,29 +136,37 @@ struct WindowGridView: View {
         }
     }
 
+    private func activate(_ window: WindowInfo, at index: Int) {
+        selectedIndex = index
+        NotificationCenter.default.post(name: .hideOverlay, object: nil)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) {
+            HotbarStore.shared.activateWindow(window)
+        }
+    }
+
     private static let gridSpace = "windowGrid"
 
     private var grid: some View {
         LazyVGrid(columns: columns, spacing: 16) {
             ForEach(Array(windows.enumerated()), id: \.element.id) { index, window in
-                WindowCell(
-                    window: window,
-                    isSelected: selectedIndex == index,
-                    previewHeight: cellWidth * 0.68
-                )
+                Button {
+                    activate(window, at: index)
+                } label: {
+                    WindowCell(
+                        window: window,
+                        isSelected: selectedIndex == index,
+                        previewHeight: cellWidth * 0.68
+                    )
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("\(window.appName): \(window.title)")
+                .accessibilityIdentifier("hotbar.window.\(window.pid).\(window.id)")
+                .accessibilityValue(selectedIndex == index ? L10n.text("Selected") : "")
                 .id(window.id)
                 .background(GeometryReader { geometry in
                     Color.clear.preference(key: CellFramesKey.self,
                                            value: [index: geometry.frame(in: .named(Self.gridSpace))])
                 })
-                .onTapGesture {
-                    selectedIndex = index
-                    // Hide overlay first so it doesn't steal focus
-                    NotificationCenter.default.post(name: .hideOverlay, object: nil)
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) {
-                        HotbarStore.shared.activateWindow(window)
-                    }
-                }
                 .onContinuousHover { phase in
                     // Only an actual pointer move selects; a cursor resting where the
                     // switcher opens must not override the default (previous) window.
@@ -310,16 +318,18 @@ struct HotbarSlotRow: View {
     var body: some View {
         HStack(spacing: 8) {
             ForEach(1...9, id: \.self) { index in
-                HotbarSlot(
-                    index: index,
-                    window: slots[index],
-                    isJustAssigned: assignedSlot == index
-                )
-                .onTapGesture {
+                Button {
                     guard slots[index] != nil else { return }
                     NotificationCenter.default.post(name: .hideOverlay, object: nil)
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) { store.activateSlot(index: index) }
+                } label: {
+                    HotbarSlot(index: index, window: slots[index], isJustAssigned: assignedSlot == index)
                 }
+                .buttonStyle(.plain)
+                .disabled(slots[index] == nil)
+                .accessibilityLabel("\(index): \(slots[index]?.appName ?? L10n.text("Empty"))")
+                .accessibilityValue(slots[index]?.title ?? L10n.text("Empty"))
+                .accessibilityIdentifier("hotbar.slot.\(index)")
                 .help(slots[index]?.title ?? L10n.format("Hold %d to assign the selected window", index))
             }
         }
@@ -327,7 +337,6 @@ struct HotbarSlotRow: View {
 }
 
 // MARK: - Individual hotbar slot
-
 struct HotbarSlot: View {
     let index: Int
     let window: WindowInfo?

@@ -18,6 +18,22 @@ final class CustomizationTests: XCTestCase {
         super.tearDown()
     }
 
+    @MainActor
+    func testReopenRestoresOneSettingsWindow() {
+        let delegate = AppDelegate()
+        let identifier = NSUserInterfaceItemIdentifier("hotbar.settings")
+        XCTAssertFalse(delegate.applicationShouldHandleReopen(NSApp, hasVisibleWindows: false))
+        let first = NSApp.windows.first { $0.identifier == identifier }
+        XCTAssertNotNil(first)
+        first?.close()
+        XCTAssertFalse(delegate.applicationShouldHandleReopen(NSApp, hasVisibleWindows: false))
+        let restored = NSApp.windows.filter { $0.identifier == identifier }
+        XCTAssertEqual(restored.count, 1)
+        XCTAssertTrue(restored.first === first)
+        XCTAssertTrue(first?.isVisible == true)
+        first?.close()
+    }
+
     func testNumberRowSlotsUseMacVirtualKeyCodes() {
         let keyCodes: [Int64] = [18, 19, 20, 21, 23, 22, 26, 28, 25]
         XCTAssertEqual(keyCodes.compactMap { HotKeyManager.slotDigit(for: $0) }, Array(1...9))
